@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% from "_macros.html" import tag_list with context %}
+
+{% block content %}
+<section class="hero">
+  <h1 class="hero-banner">
+    <img src="{{ SITEURL }}/images/title_image.png" alt="{{ SITENAME }}" width="1361" height="688">
+  </h1>
+  <p>{{ SITESUBTITLE }}</p>
+</section>
+
+{% if tags %}
+<section class="tag-filter" aria-label="Filter posts by tag">
+  <div class="tag-filter-head">
+    <span class="label">Filter by tag</span>
+    <button type="button" class="clear-filter" hidden>Clear</button>
+  </div>
+  <div class="chips">
+    {% for tag, tagged in tags | sort(attribute='0.name') %}
+    <button type="button" class="chip" data-tag="{{ tag.slug }}" aria-pressed="false">
+      {{ tag }} <span class="count">{{ tagged | length }}</span>
+    </button>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+<section class="post-list">
+  {% for article in articles %}
+  <article class="post-card" data-tags="{{ article.tags | map(attribute='slug') | join(' ') }}">
+    <h2><a href="{{ SITEURL }}/{{ article.url }}">{{ article.title }}</a></h2>
+    <p class="meta"><time datetime="{{ article.date.isoformat() }}">{{ article.locale_date }}</time></p>
+    <div class="summary">{{ article.summary | striptags | truncate(280) }}</div>
+    {{ tag_list(article.tags) }}
+  </article>
+  {% else %}
+  <p class="muted">No posts yet. Drop a Markdown file into <code>content/posts/</code>.</p>
+  {% endfor %}
+  <p class="no-match muted" hidden>No posts match the selected tags.</p>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ SITEURL }}/{{ THEME_STATIC_DIR }}/js/tag-filter.js"></script>
+{% endblock %}

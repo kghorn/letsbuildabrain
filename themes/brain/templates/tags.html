@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Tags · {{ SITENAME }}{% endblock %}
+{% block content %}
+<h1>Tags</h1>
+<ul class="tag-index">
+  {% for tag, tagged in tags | sort(attribute='0.name') %}
+  <li><a class="tag" href="{{ SITEURL }}/{{ tag.url }}">{{ tag }}</a> <span class="count">{{ tagged | length }}</span></li>
+  {% else %}
+  <li class="muted">No tags yet.</li>
+  {% endfor %}
+</ul>
+{% endblock %}

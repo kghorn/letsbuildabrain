@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="{{ DEFAULT_LANG }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ SITENAME }}{% endblock %}</title>
+  <meta name="description" content="{% block description %}{{ SITESUBTITLE }}{% endblock %}">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧠</text></svg>">
+  <link rel="stylesheet" href="{{ SITEURL }}/{{ THEME_STATIC_DIR }}/css/style.css">
+  <link rel="stylesheet" href="{{ SITEURL }}/{{ THEME_STATIC_DIR }}/css/pygments.css">
+  {% block head %}{% endblock %}
+  {% if GOATCOUNTER_CODE %}
+  <script data-goatcounter="https://{{ GOATCOUNTER_CODE }}.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+  {% endif %}
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="{{ SITEURL }}/">
+        <span class="brand-mark" aria-hidden="true">🧠</span>
+        <span class="brand-name">{{ SITENAME }}</span>
+      </a>
+      <nav class="site-nav">
+        <a href="{{ SITEURL }}/">Posts</a>
+        <a href="{{ SITEURL }}/{{ TAGS_URL }}">Tags</a>
+        <a href="{{ SITEURL }}/{{ ARCHIVES_URL }}">Archives</a>
+        {% if DISPLAY_PAGES_ON_MENU %}{% for p in pages %}
+        <a href="{{ SITEURL }}/{{ p.url }}">{{ p.title }}</a>
+        {% endfor %}{% endif %}
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>&copy; {{ COPYRIGHT_YEAR }} {{ AUTHOR }} &middot; {{ SITENAME }}</p>
+      <p class="muted">Built with <a href="https://getpelican.com">Pelican</a>.</p>
+    </div>
+  </footer>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

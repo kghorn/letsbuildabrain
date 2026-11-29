@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Archives · {{ SITENAME }}{% endblock %}
+{% block content %}
+<h1>Archives</h1>
+{% for year, year_articles in dates | groupby('date.year') | reverse %}
+<h2 class="year">{{ year }}</h2>
+{% set rows = year_articles | sort(attribute='date', reverse=True) %}
+{% include "_post_rows.html" %}
+{% endfor %}
+{% endblock %}

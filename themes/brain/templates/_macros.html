@@ -1,0 +1,35 @@
+{# Shared bits for anything that renders post/page content. #}
+
+{% macro tag_list(tags) -%}
+  {% if tags %}
+  <ul class="tag-list">
+    {% for tag in tags %}<li><a class="tag" href="{{ SITEURL }}/{{ tag.url }}">{{ tag }}</a></li>{% endfor %}
+  </ul>
+  {% endif %}
+{%- endmacro %}
+
+{# Per-post JS libraries, requested via `Scripts: d3, plotly` (or full URLs).
+   Loaded synchronously in <head> so inline <script> blocks in the post can use them. #}
+{% macro viz_scripts(obj) -%}
+  {% if obj.scripts %}
+    {% for name in obj.scripts.split(',') %}{% set name = name.strip() %}{% if name %}
+      {% if '://' in name %}
+  <script src="{{ name }}"></script>
+      {% elif name in VIZ_LIBS %}
+  <script src="{{ VIZ_LIBS[name] }}"></script>
+      {% endif %}
+    {% endif %}{% endfor %}
+  {% endif %}
+{%- endmacro %}
+
+{# KaTeX is only loaded on pages that actually contain math.
+   Markdown posts: pymdownx.arithmatex wraps math in .arithmatex as \( \) / \[ \].
+   Notebooks: math is left as $ / $$ inside .notebook. #}
+{% macro math_head(obj) -%}
+  {% if 'class="arithmatex"' in obj.content or ('class="notebook"' in obj.content and '$' in obj.content) %}
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script defer src="{{ SITEURL }}/{{ THEME_STATIC_DIR }}/js/math.js"></script>
+  {% endif %}
+{%- endmacro %}

@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% from "_macros.html" import tag_list, viz_scripts, math_head with context %}
+
+{% block title %}{{ article.title | striptags }} · {{ SITENAME }}{% endblock %}
+{% block description %}{{ article.summary | striptags | truncate(160) }}{% endblock %}
+{% block head %}
+  {{ math_head(article) }}
+  {{ viz_scripts(article) }}
+{% endblock %}
+
+{% block content %}
+<article class="post">
+  <header class="post-header">
+    <h1>{{ article.title }}</h1>
+    <p class="meta">
+      <time datetime="{{ article.date.isoformat() }}">{{ article.locale_date }}</time>
+      {% if article.modified and article.modified != article.date %}
+        &middot; updated <time datetime="{{ article.modified.isoformat() }}">{{ article.locale_modified }}</time>
+      {% endif %}
+    </p>
+    {{ tag_list(article.tags) }}
+  </header>
+
+  <div class="post-body">
+    {{ article.content }}
+  </div>
+
+  {# Comments can be added here later (e.g. giscus). #}
+</article>
+{% endblock %}

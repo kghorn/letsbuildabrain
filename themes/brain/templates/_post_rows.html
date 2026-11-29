@@ -1,0 +1,8 @@
+<ul class="post-rows">
+  {% for article in rows %}
+  <li>
+    <time datetime="{{ article.date.isoformat() }}">{{ article.date.strftime('%Y-%m-%d') }}</time>
+    <a href="{{ SITEURL }}/{{ article.url }}">{{ article.title }}</a>
+  </li>
+  {% endfor %}
+</ul>
