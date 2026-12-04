@@ -20,6 +20,7 @@ PAGE_PATHS = ["pages"]
 # Copied verbatim to the output: images/data files and the custom-domain CNAME.
 STATIC_PATHS = ["images", "extra/CNAME"]
 EXTRA_PATH_METADATA = {"extra/CNAME": {"path": "CNAME"}}
+ARTICLE_ORDER_BY = "basename"
 # Settings for Git Pages
 OUTPUT_PATH = 'docs/'
 

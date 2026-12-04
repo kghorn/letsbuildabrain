@@ -2,7 +2,7 @@ Title: Is There an LLM in the Brain? (Part 1)
 Date: 2026-11-28
 Tags: llm, ai, neuroscience
 Summary: A first-pass at whether the brain uses LLMs
-Version: v1.0.0
+Version: v1.0.1
 Scripts: d3
 
 Large Language Models (LLMs) like ChatGPT have progressed at a phenomenal pace over the last few years, morphing from stilted chat-bots to effortlessly replicating human conversation. This begs an interesting question: Have AI researchers stumbled into how the *human* brain generates language? Or have we created a *new* way to produce language? Let's review the evidence for LLM-like behavior in the brain and, discuss the implications., and then return to how neural systems for language differ. 
@@ -123,77 +123,51 @@ Taken all together **Broca’s Area is the most likely candidate for housing an 
 
 Broca’s also appears both necessary and sufficient for fluid language generation. Ergo, if Broca's contains an LLM then **an LLM may be a key component of fluid human speech**.
 
-As one last aside, one might wonder if Broca’s houses a Language Model (like Shannon’s model) or a ***Large*** **Language Model** (like ChatGPT):
+## But is it *Large*?
 
-* In the two areas of the brain comprising Broca’s area (BA44 and BA45 in the left hemisphere), it has been estimated that there are roughly 100-200 million neurons (Uylings, 2006), where each biological neuron in the brain has 1,000 connections on average (TODO) making it equivalent to a 100-200 billion parameter model. GPT3, the predecessor to ChatGPT, had 175 billion parameters.
-
-While biological neurons are significantly more complex than artificial neurons (the topic of a future blog post) we can take the number of neurons plus the number of synaptic connections as a conservative estimate of parameters, putting Broca's on par with GPT3, but it couldeasilybe equivalent to a model with an order of magnitudemore parameters. Given its scale, Broca’s is certainly capable of being a *Large* Language Model.
+As one last aside, one might wonder if Broca’s houses a **Language Model** (like Shannon’s model) or a ***Large*** **Language Model** (like ChatGPT). While biological neurons are significantly more complex than artificial neurons (the topic of a future blog post) we can take the number of neurons plus the number of synaptic connections as a conservative estimate of parameters, as this is what dominates artificial neural networks parameter tallies. In the two areas of the brain comprising Broca’s area (BA44 and BA45 in the left hemisphere), it has been estimated that there are roughly 100-200 million neurons (Uylings, 2006), where each biological neuron in the brain has ~7,000 connections on average (Pakkenberg 2003) making it equivalent to a 800-1,600 billion parameter model. GPT3, the predecessor to ChatGPT, only had 175 billion parameters. At the original writing of this blog post in 2023 Google did have trillion-parameter model (Forbes 2021), and many larger modern LLMs in 2026 are on par with Broca's area, although Broca's could easily be equivalent to a model with an order of magnitude more parameters if you take a more realistic stance on the number of parameters per neuron. Given its scale, if Broca’s is truly a Language model then it is certainly a *Large* Language Model.
 
 ## Conclusions
 
-To circle back to our original question: Have AI researchers stumbled into how the *human* brains generates language? Certainly Broca’s seems to be more like a Large Language Model than a bag of pre-defined linguistics rules, and so we have a good case for the *similarities* between Broca’s and ChatGPT. But, we’ve yet to dig deep enough to see the clear *differences*. In the next installment of this series we’ll returngo back to our neural model of language: and expand from the classical model of language in the brain to include advancements over the last ten years. Will our claim that Broca’s is likely an LLM hold up to the scrutiny of modern neurological research? Stay tuned\!
+To circle back to our original question: Have AI researchers stumbled into how the *human* brains generates language? Certainly Broca’s seems to be more like a Large Language Model than a bag of pre-defined linguistics rules, so we have a good case for the *similarities* between Broca’s and ChatGPT. But, we’ve yet to dig deep enough to see the clear *differences*. In the next installment of this series we’ll return to our neural model of language: and expand from the classical model of language in the brain to include advancements over the last ten years. Will our claim that Broca’s is likely an LLM hold up to the scrutiny of modern neurological research? Stay tuned\!
 
 ## Footnotes & Citations
 
 Note that I also include a relevant text snippet from citations to make it easier to cross-check the validity of my citation choice. 
 
-* Agostinelli, A., Denk, T.I., Borsos, Z., Engel, J., Verzetti, M., Caillon, A., Huang, Q., Jansen, A., Roberts, A., Tagliasacchi, M. and Sharifi, M., 2023\. Musiclm: Generating music from text. *arXiv preprint arXiv:2301.11325*.  
-  * *“MusicLM casts the process of conditional music generation as a hierarchical sequence-to-sequence modeling task”*  
 * Caramazza, A., Basili, A.G., Koller, J.J. and Berndt, R.S., 1981\. An investigation of repetition and language processing in a case of conduction aphasia. *Brain and language*, *14*(2), pp.235-271.  
-  * Table 9 has several examples of word changes between a verbal prompt and the patient’s response. Here’s a small sample:  
-    * *between cars \-\> beneath cars*  
-    * *at home \-\> on home*  
-    * *few people \-\> \-people*  
-    * *under blankets \-\> “und” blankets*  
-* Catani, M., Jones, D.K. and Ffytche, D.H., 2005\. Perisylvian language networks of the human brain. *Annals of Neurology: Official Journal of the American Neurological Association and the Child Neurology Society*, *57*(1), pp.8-16.  
-  * “Beyond the classical arcuate pathway connecting Broca's and Wernicke's areas directly, we show a previously undescribed, indirect pathway passing through inferior parietal cortex.”  
-  * “In summary, the combined evidence from patients with aphasic disconnection syndromes, and our interpretation of such evidence in light of the parallel pathway model, suggests the following functions for indirect and direct pathways: the indirect pathway appears to relate to semantically based language functions (such as auditory comprehension and vocalization of semantic content), whereas the direct pathway relates to phonologically based language functions (such as automatic repetition).”  
-* Fadiga, L., Craighero, L. and D’Ausilio, A., 2009\. Broca's area in language, action, and music. *Annals of the New York academy of sciences*, *1169*(1), pp.448-458.  
-  * *“Summing up, several EEG/MEG studies have found the emergence of an ERAN \[“early right anterior negativity”\] (around 200 ms) when subjects were presented with structurally irregular chords. More interestingly, the ERAN is very similar to another deviance-related negativity, such as the early left anterior negativity, which reflects the processing of syntactic structures in language. The generator of the ERAN was localized in BA44 \[which is within Broca’s\]”*  
-* Fadiga, L., Craighero, L. and Roy, A., 2006\. Broca’s region: a speech area. *Broca’s region*, pp.137-152.  
-  * *“The perceptual involvement of Broca’s area seems not restricted to speech perception. Since early ‘70s several groups have shown a strict correlation between frontal aphasia and impairment in gestures/pantomimes recognition”*  
-* Flinker, A., Korzeniewska, A., Shestyuk, A.Y., Franaszczuk, P.J., Dronkers, N.F., Knight, R.T. and Crone, N.E., 2015\. Redefining the role of Broca’s area in speech. *Proceedings of the National Academy of Sciences*, *112*(9), pp.2871-2875.  
-  * *“Broca’s area mediates a cascade of activation from sensory representations of words in temporal cortex to their corresponding articulatory gestures in motor cortex, but it is surprisingly quiescent during articulation.”*  
-* Friederici, A.D., Rüschemeyer, S.A., Hahne, A. and Fiebach, C.J., 2003\. The role of left inferior frontal and superior temporal cortex in sentence comprehension: localizing syntactic and semantic processes. *Cerebral cortex*, *13*(2), pp.170-177.  
-  * *“Processing of syntactic violations specifically involved the anterior portion of the left superior temporal gyrus, the left posterior frontal operculum adjacent to Broca’s area and the putamen in the left basal ganglia”*  
-* Goldin-Meadow, S. and Mylander, C., 1998\. Spontaneous sign systems created by deaf children in two cultures. *Nature*, *391*(6664), pp.279-281.  
-* Grodzinsky, Y. and Santi, A., 2008\. The battle for Broca’s region. *Trends in cognitive sciences*, *12*(12), pp.474-480.  
-  * Table 1 lists four main positions (with citations) on the function of Broca’s region: Action perception, Working memory, Syntactic complexity and Syntactic movement.  
-* Hickok, G. and Poeppel, D., 2004\. Dorsal and ventral streams: a framework for understanding aspects of the functional anatomy of language. *Cognition*, *92*(1-2), pp.67-99.  
-  * *“This cortical processing system then diverges into two broad processing streams, a ventral stream, which is involved in mapping sound onto meaning, and a dorsal stream, which is involved in mapping sound onto articulatory-based representation”*  
-  * As is visible in Table 1, “pholological” (aka syllable-based) regions are listed separately from “lexical” (aka word-based) regions.  
-* Hickok, G. and Poeppel, D., 2007\. The cortical organization of speech processing. *Nature reviews neuroscience*, *8*(5), pp.393-402.  
-  * *“Damage to posterior temporal lobe regions, particularly along the middle temporal gyrus, has long been associated with auditory comprehension deficits”*  
-  * *“We suggested previously that posterior middle temporal regions supported lexical and semantic access in the form of a sound-to-meaning interface network”*  
+    * Table 9 has several examples of word changes between a verbal prompt and the patient’s response. Here’s a small sample:  
+      * *between cars \-\> beneath cars*  
+      * *at home \-\> on home*  
+      * *few people \-\> \-people*  
+      * *under blankets \-\> “und” blankets*    
+* Forbes (2021) https://www.forbes.com/sites/nishatalagala/2021/07/08/google-built-a-trillion-parameter-ai-model-7-things-you-should-know/
 * Hopkins Medicine (2015) *Broca’s Area Is the Brain’s Scriptwriter, Shaping Speech, Study Finds*. Available at: https\://www\.hopkinsmedicine.org/news/media/releases/brocas\_area\_is\_the\_brains\_scriptwriter\_shaping\_speech\_study\_finds (Accessed: 1 Jan 2024).  
 * Jagaiah, T., Olinghouse, N.G. and Kearns, D.M., 2020\. Syntactic complexity measures: variation by genre, grade-level, students’ writing abilities, and writing quality. *Reading and Writing*, *33*, pp.2577-2638.  
 * NIH (2017) *Aphasia*. Available at: https\://www\.nidcd.nih.gov/health/aphasia (Accessed: 28 Dec 2023).  
 * OpenAI (2019) *Research: MuseNet*. Available at: https\://openai.com/research/musenet. (Accessed 24 Dec 2023).  
-  * *“We’ve created MuseNet, a deep neural network that can generate 4-minute musical compositions with 10 different instruments, and can combine styles from country to Mozart to the Beatles. MuseNet was not explicitly programmed with our understanding of music, but instead discovered patterns of harmony, rhythm, and style by learning to predict the next token in hundreds of thousands of MIDI files.”*  
+    * *“We’ve created MuseNet, a deep neural network that can generate 4-minute musical compositions with 10 different instruments, and can combine styles from country to Mozart to the Beatles. MuseNet was not explicitly programmed with our understanding of music, but instead discovered patterns of harmony, rhythm, and style by learning to predict the next token in hundreds of thousands of MIDI files.”*  
+* Drachman, D.A., 2005. Do we have brain to spare?. Neurology, 64(12), pp.2004-2005.
+    * The author directly cites 7,000 synapses per neuron though this is likely a back-of-the-envelope calculation from two separate papers from Pakkenberg:
+        * Pakkenberg, B. and Gundersen, H.J.G., 1997. Neocortical neuron number in humans: effect of sex and age. Journal of comparative neurology, 384(2), pp.312-320.
+            * The paper looks at 94 Danish brains and on average estimates 19 billion neurons for females and 23 billion neurons for males. I didn't check if the paper included variance but these two numbers aren't necessarily statistically significantly different
+        * Pakkenberg, B., Pelvig, D., Marner, L., Bundgaard, M.J., Gundersen, H.J.G., Nyengaard, J.R. and Regeur, L., 2003. Aging and the human neocortex. *Experimental gerontology*, 38(1-2), pp.95-99.
+            * The paper cites 150 trillion synapses
 * Prado, J., 2018\. The relationship between deductive reasoning and the syntax of language in Broca’s area: A review of the neuroimaging literature. *L’année Psychologique*, *118*(3), pp.289-315.  
-  * *“Studies have demonstrated enhanced activity in Broca’s area when syntactically complex sentences (e.g., The juice that the child spilled stained the rug) are compared to syntactically simple sentences (e.g., The child spilled the juice that stained the rug), or when syntactic violations are detected” (e.g., The shirt was on ironed vs. The shirt was ironed)”*  
-  * *“Comparing deductive arguments (including categorical and propositional syllogisms) to a baseline condition in which participants had to determine how many of the sentences in an argument had people as subject, the authors did find enhanced activity in Broca’s area (BA 45).”*  
-* Sarward, A. and Emmady, P.D., 2023\. *Spatial Neglect*. Available at: [https\://www\.ncbi.nlm.nih.gov/books/NBK562184/](https://www.ncbi.nlm.nih.gov/books/NBK562184/) (Accessed: 20 Dec 2023).  
-  * *“On examination, the patient may exhibit any of these following signs:*  
-1. *After the stroke, the bed-ridden patients look away from the right side. The patient in a wheelchair will have difficulty in navigating towards the left side.*  
-2. *Allochiria: This is an illusory visual phenomenon in which patients with neglect will only respond to stimuli presented to the right side of their body as if it had been to the other side while neglecting the left sided-stimuli. When one approaches such patients from the left side, they respond looking at the right side; a phenomenon also labeled as allesthesia.*  
-3. *Somatoparaphrenia: The patient develops a delusional belief that the neglected side of the body belongs to someone else.At times, it can cause grave consequences when such patients deny life-threatening conditions, e.g., left-sided chest pain due to myocardial infarction.*  
-4. *The patient may have peripersonal or extrapersonal neglect, depending on the inability to reach out in the space within the reaching distance or outside that distance.”*  
+    * *“Studies have demonstrated enhanced activity in Broca’s area when syntactically complex sentences (e.g., The juice that the child spilled stained the rug) are compared to syntactically simple sentences (e.g., The child spilled the juice that stained the rug), or when syntactic violations are detected” (e.g., The shirt was on ironed vs. The shirt was ironed)”*  
+    * *“Comparing deductive arguments (including categorical and propositional syllogisms) to a baseline condition in which participants had to determine how many of the sentences in an argument had people as subject, the authors did find enhanced activity in Broca’s area (BA 45).”*  
 * Shannon, C.E., 1948\. A mathematical theory of communication. *The Bell system technical journal*, *27*(3), pp.379-423.  
 * Schuchard, J. and Middleton, E.L., 2018\. Word repetition and retrieval practice effects in aphasia: Evidence for use-dependent learning in lexical access. *Cognitive Neuropsychology*, *35*(5-6), pp.271-287.  
-  * *“A ubiquitous problem for people with aphasia is difficulty retrieving words for oral production, including names for common objects, actions, and people (i.e., naming impairment). Naming impairment can manifest as different types of speech errors, including semantic errors (e.g., “piano” for “accordion”) and phonological errors (e.g., “gubbles” for “goggles”)”*  
-* Shekari, E., Goudarzi, S., Shahriari, E. and Joghataei, M.T., 2021\. Extreme capsule is a bottleneck for ventral pathway. *IBRO Neuroscience Reports*, *10*, pp.42-50.  
-* Uylings, H.B., Jacobsen, A.M., Zilles, K. and Amunts, K., 2006\. Left-right asymmetry in volume and number of neurons in adult Broca's area. *Cortex*, *42*(4), pp.652-658.  
-* Vallar, G., 2007\. Spatial neglect, Balint-Homes' and Gerstmann's syndrome, and other spatial disorders. *Cns Spectrums*, *12*(7), pp.527-536.  
-  * *“Finally, lesions of the posterior parietal lobule (angular gyrus) in the left hemisphere may bring about a tetrad of symptoms (left-right disorientation, acalculia, finger agnosia, and agraphia) termed Gerstmann's syndrome, that also exists in a developmental form.”*  
-  * *“The deficit is more frequent and severe after damage to the right hemisphere, involving particularly the posterior-inferior parietal cortex at the temporo-parietal junction. Damage to these posterior parietal regions may also impair visuospatial short-term memory, which may be associated with and worsen spatial neglect.”*  
+    * *“A ubiquitous problem for people with aphasia is difficulty retrieving words for oral production, including names for common objects, actions, and people (i.e., naming impairment). Naming impairment can manifest as different types of speech errors, including semantic errors (e.g., “piano” for “accordion”) and phonological errors (e.g., “gubbles” for “goggles”)”*  
+* Uylings, H.B., Jacobsen, A.M., Zilles, K. and Amunts, K., 2006\. Left-right asymmetry in volume and number of neurons in adult Broca's area. *Cortex*, *42*(4), pp.652-658.
+    * Figure 3 shows estimations for ten individuals ranging from 37-79 years old, evenly split between male and female. Their neuron estimations for left hemisphere range from rougly 40-150 million for BA44 (average close to 75 million) and 50-125 million for BA45 (average close to 75 million), but this is just me eyeballing it.
 * Vaswani, A., Shazeer, N., Parmar, N., Uszkoreit, J., Jones, L., Gomez, A.N., Kaiser, Ł. and Polosukhin, I., 2017\. Attention is all you need. *Advances in neural information processing systems*, *30*.  
 * Willems, R.M. and Hagoort, P., 2009\. Broca's region: battles are not won by ignoring half of the facts. *Trends in Cognitive Sciences*, *13*(3), p.101.  
-  * *“Indefrey and colleagues have shown that Broca’s region has a role in syntactic encoding during language production, a result that could not be accounted for in terms of syntactic movement.”*
+    * *“Indefrey and colleagues have shown that Broca’s region has a role in syntactic encoding during language production, a result that could not be accounted for in terms of syntactic movement.”*
 
 
 ### _Media Citations_
 
 * The brain image containing Broca’s & Wernicke’s was remixed from an image covered under the Creative Commons Attribution-Share Alike 2.1 Japan license.  
-  * The original image can be found here: https\://commons.wikimedia.org/wiki/File:BA17,18,19\_-\_Visual\_cortex\_(V1,\_V2,\_V3)\_-\_lateral\_view.png  
-  * The original license can be found here: https\://creativecommons.org/licenses/by-sa/2.1/jp/deed.en
+    * The original image can be found here: https\://commons.wikimedia.org/wiki/File:BA17,18,19\_-\_Visual\_cortex\_(V1,\_V2,\_V3)\_-\_lateral\_view.png  
+    * The original license can be found here: https\://creativecommons.org/licenses/by-sa/2.1/jp/deed.en
